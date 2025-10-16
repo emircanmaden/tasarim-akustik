@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+
+# Disallow admin panel
+Disallow: /admin/
+
+# Disallow sensitive directories
+Disallow: /config/
+Disallow: /classes/
+Disallow: /logs/
+Disallow: /database/
+
+# Disallow specific file types
+Disallow: /*.sql$
+Disallow: /*.log$
+Disallow: /*.ini$
+Disallow: /*.htaccess$
+
+# Allow important files
+Allow: /assets/
+Allow: /uploads/
+
+# Sitemap location
+Sitemap: https://akustikpanel.com/sitemap.xml
+
+# Crawl delay (optional)
+Crawl-delay: 1

@@ -1,0 +1,5 @@
+# Logs directory security
+# Block access to all files in logs directory
+
+Order Deny,Allow
+Deny from all

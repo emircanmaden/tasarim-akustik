@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <!-- Homepage -->
+    <url>
+        <loc>https://akustikpanel.com/</loc>
+        <lastmod><?php echo date('Y-m-d'); ?></lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+    
+    <!-- Products Page -->
+    <url>
+        <loc>https://akustikpanel.com/products.php</loc>
+        <lastmod><?php echo date('Y-m-d'); ?></lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- Contact Page -->
+    <url>
+        <loc>https://akustikpanel.com/contact.php</loc>
+        <lastmod><?php echo date('Y-m-d'); ?></lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <!-- Dynamic Product URLs -->
+    <?php
+    require_once 'config/database.php';
+    require_once 'classes/Product.php';
+    
+    try {
+        $product = new Product();
+        $products = $product->getAll(1, 1000); // Get all products
+        
+        foreach ($products as $product_item) {
+            $url = 'https://akustikpanel.com/product-detail.php?id=' . $product_item['id'];
+            $lastmod = date('Y-m-d', strtotime($product_item['updated_at']));
+            
+            echo "    <url>\n";
+            echo "        <loc>" . htmlspecialchars($url) . "</loc>\n";
+            echo "        <lastmod>" . $lastmod . "</lastmod>\n";
+            echo "        <changefreq>monthly</changefreq>\n";
+            echo "        <priority>0.6</priority>\n";
+            echo "    </url>\n";
+        }
+    } catch (Exception $e) {
+        // Handle error silently for sitemap generation
+    }
+    ?>
+    
+    <!-- Category Pages -->
+    <?php
+    try {
+        $category = new Category();
+        $categories = $category->getActive();
+        
+        foreach ($categories as $category_item) {
+            $url = 'https://akustikpanel.com/products.php?category=' . $category_item['id'];
+            $lastmod = date('Y-m-d', strtotime($category_item['updated_at']));
+            
+            echo "    <url>\n";
+            echo "        <loc>" . htmlspecialchars($url) . "</loc>\n";
+            echo "        <lastmod>" . $lastmod . "</lastmod>\n";
+            echo "        <changefreq>weekly</changefreq>\n";
+            echo "        <priority>0.5</priority>\n";
+            echo "    </url>\n";
+        }
+    } catch (Exception $e) {
+        // Handle error silently for sitemap generation
+    }
+    ?>
+</urlset>
